@@ -128,3 +128,14 @@
     @apply font-sans;
   }
 }
+@layer base {
+  body {
+    background: #080a12;
+    color: #ffffff;
+    font-family: var(--font-geist), sans-serif;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
