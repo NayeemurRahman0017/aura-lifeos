@@ -38,7 +38,7 @@ export default function AICommandCenter() {
   };
 
   return (
-    <section className="mt-8 rounded-2xl border border-purple-500/20 bg-gradient-to-br from-[#151329] to-[#0D101B] p-6">
+    <section className="mt-8 rounded-2xl border border-purple-500/20 n from-[#151329] to-[#0D101B] p-6">
 
       {/* Heading */}
       <div className="mb-6 flex items-center gap-3">

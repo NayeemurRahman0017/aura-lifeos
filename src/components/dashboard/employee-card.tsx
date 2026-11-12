@@ -1,7 +1,10 @@
+
+import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ArrowUpRight } from "lucide-react";
 
 type EmployeeCardProps = {
+  id: string;
   name: string;
   role: string;
   description: string;
@@ -12,6 +15,7 @@ type EmployeeCardProps = {
 };
 
 export default function EmployeeCard({
+  id,
   name,
   role,
   description,
@@ -21,14 +25,14 @@ export default function EmployeeCard({
   skills,
 }: EmployeeCardProps) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0D101B] p-5 transition hover:border-purple-500/30">
+    <div className="group rounded-2xl border border-white/10 bg-[#0B0F19] p-5 transition-all duration-300 hover:border-violet-500/30 hover:bg-white/2">
 
-      {/* Employee Information */}
-      <div className="flex items-start justify-between">
+      {/* Header */}
+      <div className="mb-5 flex items-start justify-between">
 
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-500/10">
-            <Icon size={23} className="text-purple-400" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
+            <Icon size={24} />
           </div>
 
           <div>
@@ -36,17 +40,18 @@ export default function EmployeeCard({
               {name}
             </h3>
 
-            <p className="text-xs text-gray-500">
+            <p className="text-sm text-gray-500">
               {role}
             </p>
           </div>
         </div>
 
+        {/* Status */}
         <span
-          className={`rounded-full px-3 py-1 text-xs ${
+          className={`rounded-full px-3 py-1 text-xs font-medium ${
             status === "Active"
               ? "bg-emerald-500/10 text-emerald-400"
-              : "bg-yellow-500/10 text-yellow-400"
+              : "bg-gray-500/10 text-gray-400"
           }`}
         >
           {status}
@@ -55,39 +60,54 @@ export default function EmployeeCard({
       </div>
 
       {/* Description */}
-      <p className="mt-5 min-h-12 text-sm leading-6 text-gray-400">
+      <p className="mb-5 text-sm leading-6 text-gray-400">
         {description}
       </p>
 
       {/* Skills */}
-      <div className="mt-4 flex flex-wrap gap-2">
-        {skills.map((skill) => (
-          <span
-            key={skill}
-            className="rounded-lg border border-white/10 px-2.5 py-1 text-xs text-gray-400"
-          >
-            {skill}
-          </span>
-        ))}
+      <div className="mb-5">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+          Skills
+        </p>
+
+        <div className="flex flex-wrap gap-2">
+          {skills.map((skill) => (
+            <span
+              key={skill}
+              className="rounded-lg border border-white/10 bg-white/3 px-3 py-1.5 text-xs text-gray-400"
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
       </div>
 
       {/* Footer */}
-      <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+      <div className="flex items-center justify-between border-t border-white/10 pt-4">
 
-        <p className="text-xs text-gray-500">
-          {tasksCompleted} tasks completed
-        </p>
+        <div>
+          <p className="text-xs text-gray-500">
+            Tasks Completed
+          </p>
 
-        <button
-          type="button"
-          className="flex items-center gap-1 text-xs font-medium text-purple-400 transition hover:text-purple-300"
+          <p className="mt-1 text-lg font-semibold text-white">
+            {tasksCompleted}
+          </p>
+        </div>
+
+        {/* Details Link */}
+        <Link
+          href={`/dashboard/employees/${id}`}
+          className="inline-flex items-center gap-2 rounded-lg bg-violet-600/10 px-4 py-2 text-sm font-medium text-violet-400 transition hover:bg-violet-600/20"
         >
           View Details
-          <ArrowUpRight size={14} />
-        </button>
+          <ArrowUpRight
+            size={16}
+            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </Link>
 
       </div>
-
     </div>
   );
 }

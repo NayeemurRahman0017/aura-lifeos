@@ -119,8 +119,7 @@ export default function DashboardPage() {
         icon={employee.icon}
         status={employee.status}
         tasksCompleted={employee.tasksCompleted}
-        skills={employee.skills}
-      />
+        skills={employee.skills} id={""}      />
     ))}
 
   </div>
